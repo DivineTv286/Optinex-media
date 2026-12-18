@@ -2,572 +2,178 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Activate Account - Vireon</title>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirecting to Fantrive</title>
     <style>
-        :root {
-            --vir-green-dark: #022b1c;
-            --vir-green-main: #064e3b;
-            --vir-emerald: #059669;
-            --vir-gold: #d97706;
-            --vir-black: #02120b; 
-            --vir-white: #ffffff;
-            
-            --bg-color: #f2faf6;
-            --text-dark: #062318;
-            --text-muted: #3b5349;
-            
-            --grad-primary: linear-gradient(135deg, #047857 0%, #10b981 100%);
-            --grad-card: linear-gradient(135deg, #021a24 0%, #033446 45%, #05728a 200%);
-            
-            --radius-md: 20px;
-            --radius-lg: 28px;
-            --font-main: 'Outfit', sans-serif;
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-main); -webkit-tap-highlight-color: transparent; }
-
         body {
-            background-color: var(--bg-color);
-            color: var(--text-dark);
+            background: #f8fafc;
+            color: #0f172a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
             min-height: 100vh;
-            padding-bottom: 40px;
+            text-align: center;
+            padding: 20px;
         }
 
         .container {
-            max-width: 480px;
-            margin: 0 auto;
-            padding: 20px 18px;
+            max-width: 520px;
+            width: 100%;
+            padding: 40px 30px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e2e8f0;
         }
 
-        .page-header {
+        .shield-icon {
+            width: 56px;
+            height: 56px;
+            background: #eff6ff;
+            color: #2563eb;
+            border-radius: 50%;
             display: flex;
             align-items: center;
-            gap: 16px;
+            justify-content: center;
+            margin: 0 auto 20px auto;
+            font-size: 26px;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+
+        .destination-url {
+            font-size: 0.9rem;
+            color: #64748b;
+            background: #f1f5f9;
+            padding: 8px 12px;
+            border-radius: 6px;
+            word-break: break-all;
+            margin-bottom: 24px;
+            border: 1px solid #cbd5e1;
+            font-family: monospace;
+        }
+
+        p {
+            font-size: 0.95rem;
+            color: #475569;
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        .redirect-status {
+            font-size: 0.9rem;
+            color: #64748b;
             margin-bottom: 20px;
         }
 
-        .back-btn {
-            width: 42px;
-            height: 42px;
-            background: var(--vir-white);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-dark);
-            text-decoration: none;
-            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.08);
-            font-size: 1.1rem;
-        }
-
-        .page-title {
-            font-size: 1.3rem;
-            font-weight: 800;
-            color: var(--text-dark);
-        }
-
-        .plan-badge-container {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: var(--vir-white);
-            padding: 8px 16px;
-            border-radius: 50px;
-            width: fit-content;
-            margin-bottom: 12px;
-            box-shadow: 0 2px 8px rgba(5, 150, 105, 0.05);
-            border: 1px solid #e6f4ed;
-        }
-
-        .plan-badge-container i { color: var(--vir-gold); font-size: 0.9rem; }
-        .plan-label { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
-        .plan-value { font-size: 0.85rem; color: var(--vir-emerald); font-weight: 800; }
-
-        .timer-bar {
-            background: #e6f4ed;
-            color: var(--vir-emerald);
-            padding: 12px 16px;
-            border-radius: 16px;
-            font-size: 0.9rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            margin-bottom: 16px;
-            border: 1px solid #c6ebd9;
-        }
-
-        .timer-bar span {
-            font-weight: 900;
-            font-size: 1.05rem;
-            letter-spacing: 0.5px;
-        }
-
-        .amount-card {
-            background: var(--grad-card);
-            border-radius: var(--radius-lg);
-            padding: 24px 20px;
-            color: var(--vir-white);
-            position: relative;
-            box-shadow: 0 10px 25px rgba(2, 26, 36, 0.25);
-            margin-bottom: 16px;
-            border: 1px solid rgba(79, 209, 197, 0.2);
-        }
-
-        .tag-pill {
-            background: rgba(255, 255, 255, 0.15);
-            padding: 6px 14px;
-            border-radius: 50px;
-            font-size: 0.7rem;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            text-transform: uppercase;
-            margin-bottom: 18px;
-            backdrop-filter: blur(4px);
-        }
-
-        .amount-title {
-            font-size: 0.72rem;
-            font-weight: 700;
-            opacity: 0.85;
-            letter-spacing: 0.5px;
-            margin-bottom: 4px;
-        }
-
-        .price-row {
-            display: flex;
-            align-items: baseline;
-            gap: 10px;
-            margin-bottom: 8px;
-        }
-
-        .old-price {
-            font-size: 1.1rem;
-            text-decoration: line-through;
-            opacity: 0.6;
-            font-weight: 700;
-        }
-
-        .current-price {
-            font-size: 2.2rem;
-            font-weight: 900;
-            letter-spacing: -0.5px;
-        }
-
-        .amount-footer {
-            font-size: 0.75rem;
-            opacity: 0.85;
-            font-weight: 500;
-        }
-
-        .transfer-card {
-            background: var(--vir-white);
-            border-radius: var(--radius-md);
-            padding: 16px 18px;
-            margin-bottom: 16px;
-            box-shadow: 0 4px 15px rgba(5, 150, 105, 0.04);
-            border: 1px solid #e6f4ed;
-        }
-
-        .section-label-header {
-            font-size: 0.8rem;
-            font-weight: 800;
-            color: var(--text-muted);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 12px;
-            text-transform: uppercase;
-        }
-
-        .bank-details-box {
-            background: #f2faf6;
-            border: 1px solid #c6ebd9;
-            border-radius: 16px;
-            padding: 14px 16px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .bank-info { display: flex; flex-direction: column; gap: 2px; }
-        .bank-tag {
-            background: var(--grad-primary);
-            color: #fff;
-            font-size: 0.65rem;
-            font-weight: 800;
-            padding: 2px 8px;
-            border-radius: 4px;
-            width: fit-content;
-            margin-bottom: 4px;
-        }
-        .acc-number {
-            font-size: 1.4rem;
-            font-weight: 900;
-            color: var(--text-dark);
-            letter-spacing: 1px;
-        }
-        .acc-name {
-            font-size: 0.8rem;
-            color: var(--text-muted);
+        .countdown {
             font-weight: 600;
+            color: #2563eb;
         }
 
-        .copy-btn {
-            width: 42px;
-            height: 42px;
-            background: var(--vir-white);
-            border: 1px solid #c6ebd9;
-            border-radius: 12px;
+        .btn-group {
             display: flex;
-            align-items: center;
+            gap: 12px;
             justify-content: center;
-            color: var(--vir-emerald);
-            cursor: pointer;
-            font-size: 1rem;
-            transition: 0.2s;
         }
 
-        .instructions-card {
-            background: var(--vir-white);
-            border-radius: var(--radius-md);
-            padding: 18px;
-            margin-bottom: 24px;
-            box-shadow: 0 4px 15px rgba(5, 150, 105, 0.04);
-            border: 1px solid #e6f4ed;
-        }
-
-        .step-list { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
-        .step-item { display: flex; align-items: flex-start; gap: 12px; font-size: 0.83rem; color: var(--text-dark); font-weight: 600; }
-        .step-num {
-            width: 22px;
-            height: 22px;
-            background: #e6f4ed;
-            color: var(--vir-emerald);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.75rem;
-            font-weight: 800;
-            flex-shrink: 0;
-        }
-
-        .btn-telegram {
-            width: 100%;
-            background: #0088cc;
-            color: #ffffff;
-            border: none;
-            padding: 18px;
-            border-radius: 50px;
-            font-size: 1.05rem;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            box-shadow: 0 8px 20px rgba(0, 136, 204, 0.35);
-            cursor: pointer;
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            font-size: 0.95rem;
             text-decoration: none;
-            margin-bottom: 16px;
-            transition: 0.2s;
+            font-weight: 500;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            cursor: pointer;
         }
-        .btn-telegram:active { transform: scale(0.98); }
+
+        .btn-primary {
+            background: #2563eb;
+            color: #ffffff;
+            border: 1px solid #2563eb;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background: #ffffff;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-secondary:hover {
+            background: #f8fafc;
+            color: #0f172a;
+        }
 
         .footer-note {
-            text-align: center;
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
+            margin-top: 30px;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 15px;
         }
-
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(2, 26, 36, 0.75);
-            backdrop-filter: blur(4px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            z-index: 9999;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
-        }
-
-        .modal-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .notice-modal {
-            background: var(--vir-white);
-            border-radius: 32px;
-            padding: 32px 24px;
-            max-width: 380px;
-            width: 100%;
-            text-align: center;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-            transform: scale(0.9);
-            transition: transform 0.3s ease;
-        }
-
-        .modal-overlay.active .notice-modal {
-            transform: scale(1);
-        }
-
-        .bell-badge {
-            width: 72px;
-            height: 72px;
-            background: #e6f4ed;
-            color: var(--vir-emerald);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.8rem;
-            margin: 0 auto 16px auto;
-        }
-
-        .modal-title {
-            font-size: 1.4rem;
-            font-weight: 800;
-            color: var(--text-dark);
-            margin-bottom: 12px;
-        }
-
-        .modal-text {
-            font-size: 0.88rem;
-            color: var(--text-muted);
-            line-height: 1.5;
-            margin-bottom: 16px;
-            font-weight: 500;
-        }
-
-        .modal-warning {
-            font-size: 0.88rem;
-            color: var(--text-dark);
-            line-height: 1.5;
-            margin-bottom: 24px;
-            font-weight: 600;
-        }
-
-        .btn-modal-dismiss {
-            width: 100%;
-            background: var(--grad-primary);
-            color: #ffffff;
-            border: none;
-            padding: 16px;
-            border-radius: 50px;
-            font-size: 0.95rem;
-            font-weight: 800;
-            cursor: pointer;
-            box-shadow: 0 6px 16px rgba(5, 150, 105, 0.3);
-            transition: 0.2s;
-        }
-
-        .btn-modal-dismiss:active { transform: scale(0.98); }
     </style>
 </head>
 <body>
-    <div class="modal-overlay active" id="noticeModal">
-        <div class="notice-modal">
-            <div class="bell-badge"><i class="fa-solid fa-bell"></i></div>
-            <h2 class="modal-title">Notification</h2>
-            <p class="modal-text">Before making payment, please take note of this important notice</p>
-            <p class="modal-warning">⚠️ Do NOT use OPay to make your payment, as it may lead to payment delays or unsuccessful confirmation</p>
-            <button class="btn-modal-dismiss" id="closeModalBtn">Okay, I Understand</button>
-        </div>
-    </div>
 
     <div class="container">
-        <div class="page-header">
-            <a href="dashboard.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i></a>
-            <h1 class="page-title">Activate Account</h1>
+        <div class="shield-icon">🛡️</div>
+        <h1>Redirecting to Fantrive</h1>
+        <p>You are being redirected to Fantrive. Please review the destination link below:</p>
+
+        <div id="destination-display" class="destination-url">https://fantrive.com</div>
+
+        <div class="redirect-status">
+            Redirecting automatically in <span id="timer" class="countdown">6</span>s...
         </div>
 
-        <div class="plan-badge-container">
-            <i class="fa-solid fa-crown"></i>
-            <span class="plan-label">Your Plan:</span>
-            <span class="plan-value" id="planDisplay">Premier Plan</span>
+        <div class="btn-group">
+            <a id="destination-link" href="https://fantrive.com" class="btn btn-primary">Proceed Now</a>
+            <a href="javascript:history.back()" class="btn btn-secondary">Go Back</a>
         </div>
-
-        <div class="timer-bar">
-            <i class="fa-solid fa-stopwatch"></i>
-            <span>Reserved for: <strong id="timerText">09:00</strong></span>
-        </div>
-
-        <div class="amount-card">
-            <div class="tag-pill"><i class="fa-solid fa-shield-halved"></i> SECURE SETUP FEE</div>
-            <div class="amount-title">REQUIRED AMOUNT</div>
-            <div class="price-row">
-                <span class="old-price" id="oldPriceText">₦15,000</span>
-                <span class="current-price" id="priceText">₦14,500</span>
-            </div>
-            <div class="amount-footer">One-time payment to unlock all features</div>
-        </div>
-
-        <div class="transfer-card">
-            <div class="section-label-header"><i class="fa-solid fa-building-columns"></i> Transfer To</div>
-            <div class="bank-details-box">
-                <div class="bank-info">
-                    <span class="bank-tag">KREDI MONEY MICROFINANCE BANK</span>
-                    <span class="acc-number" id="accNum">1804808670</span>
-                    <span class="acc-name">RAENEST/EMMANUEL A. CHIMAOBI</span>
-                </div>
-                <button class="copy-btn" id="copyBtn" title="Copy Account Number">
-                    <i class="fa-regular fa-copy"></i>
-                </button>
-            </div>
-        </div>
-
-        <div class="instructions-card">
-            <div class="section-label-header"><i class="fa-solid fa-list-check"></i> How to Proceed</div>
-            <div class="step-list">
-                <div class="step-item">
-                    <div class="step-num">1</div>
-                    <div>Copy the account number above.</div>
-                </div>
-                <div class="step-item">
-                    <div class="step-num">2</div>
-                    <div>Transfer exactly <strong id="instructionPrice">₦14,500</strong></div>
-                </div>
-                <div class="step-item">
-                    <div class="step-num">3</div>
-                    <div>Use <strong id="instructionUsername">Vireon User</strong> as payment narration.</div>
-                </div>
-                <div class="step-item">
-                    <div class="step-num">4</div>
-                    <div>Click the confirmation button below to notify admin.</div>
-                </div>
-            </div>
-        </div>
-
-        <a href="#" id="telegramBtn" class="btn-telegram">
-            <i class="fa-paper-plane fa-solid"></i> Confirm on Telegram
-        </a>
 
         <div class="footer-note">
-            <i class="fa-solid fa-shield-halved" style="color: var(--vir-emerald);"></i> All payments are verified securely by our team.
+            Fantrive Redirect Notice
         </div>
     </div>
 
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const noticeModal = document.getElementById('noticeModal');
-            const closeModalBtn = document.getElementById('closeModalBtn');
+        // Target URL configuration
+        const targetURL = "https://fantrive.com";
 
-            closeModalBtn.addEventListener('click', () => {
-                noticeModal.classList.remove('active');
-            });
+        // Update DOM elements safely
+        document.getElementById('destination-link').href = targetURL;
+        document.getElementById('destination-display').textContent = targetURL;
 
-            // --- 1. USER REGISTRATION DATA SYNC ---
-            const savedData = localStorage.getItem('vireon_user');
-            let planName = "Premier Plan";
-            let amount = "₦14,500";
-            let oldAmount = "₦15,000";
-            let userEmail = "user@vireon.com";
-            let userPhone = "08000000000";
-            let username = "Vireon User";
+        let timeLeft = 6;
+        const timerElement = document.getElementById('timer');
 
-            if (savedData) {
-                try {
-                    const user = JSON.parse(savedData);
-                    if (user.email) userEmail = user.email;
-                    if (user.phone) userPhone = user.phone;
-                    if (user.username) username = user.username;
-                    else if (user.fullname) username = user.fullname;
-                } catch(e) {}
+        // Countdown timer loop
+        const countdownInterval = setInterval(() => {
+            timeLeft--;
+            timerElement.textContent = timeLeft;
+
+            if (timeLeft <= 0) {
+                clearInterval(countdownInterval);
+                window.location.replace(targetURL); // replace avoids back-button loops to this page
             }
-
-            document.getElementById('planDisplay').innerText = planName;
-            document.getElementById('priceText').innerText = amount;
-            document.getElementById('oldPriceText').innerText = oldAmount;
-            document.getElementById('instructionPrice').innerText = amount;
-            document.getElementById('instructionUsername').innerText = username;
-
-            // --- 2. COPY ACCOUNT NUMBER ---
-            const copyBtn = document.getElementById('copyBtn');
-            const accNum = document.getElementById('accNum').innerText;
-
-            copyBtn.addEventListener('click', () => {
-                navigator.clipboard.writeText(accNum);
-                copyBtn.innerHTML = `<i class="fa-solid fa-check" style="color:#16a34a;">`;
-                setTimeout(() => {
-                    copyBtn.innerHTML = `<i class="fa-regular fa-copy"></i>`;
-                }, 2000);
-            });
-
-            // --- 3. FIXED COUNTDOWN TIMER LOGIC (9 Minutes) ---
-            const timerDisplay = document.getElementById('timerText');
-            let totalSeconds;
-
-            try {
-                const storedTime = localStorage.getItem('vireon_timer_seconds');
-                totalSeconds = storedTime ? parseInt(storedTime, 10) : NaN;
-            } catch (e) {
-                totalSeconds = NaN;
-            }
-
-            // If no valid stored time or time has expired, reset to 9 minutes (540 seconds)
-            if (isNaN(totalSeconds) || totalSeconds <= 0) {
-                totalSeconds = 9 * 60; 
-            }
-
-            function updateTimerUI() {
-                let mins = Math.floor(totalSeconds / 60);
-                let secs = totalSeconds % 60;
-                
-                mins = mins < 10 ? "0" + mins : mins;
-                secs = secs < 10 ? "0" + secs : secs;
-                
-                timerDisplay.textContent = `${mins}:${secs}`;
-            }
-
-            updateTimerUI();
-
-            const countdownInterval = setInterval(() => {
-                totalSeconds--;
-                try {
-                    localStorage.setItem('vireon_timer_seconds', totalSeconds);
-                } catch (e) {}
-                
-                updateTimerUI();
-
-                if (totalSeconds <= 0) {
-                    clearInterval(countdownInterval);
-                    timerDisplay.textContent = "00:00";
-                    try {
-                        localStorage.removeItem('vireon_timer_seconds');
-                    } catch (e) {}
-                }
-            }, 1000);
-
-            // --- 4. TELEGRAM PRE-FILLED MESSAGE HANDLER ---
-            const telegramBtn = document.getElementById('telegramBtn');
-            const telegramUsername = "VIREON_OFFICIAL_MERCHANT";
-            const messageText = `Hello Admin 👋\n\nI have successfully made payment for Vireon activation.\n\nKindly find my payment proof attached below for verification.\n\nEmail Address: ${userEmail}\nPhone Number: ${userPhone}`;
-            telegramBtn.href = `https://t.me/${telegramUsername}?text=${encodeURIComponent(messageText)}`;
-        });
+        }, 1000);
     </script>
 </body>
 </html>
